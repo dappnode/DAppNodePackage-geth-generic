@@ -21,5 +21,10 @@
     "homepage": "https://github.com/dappnode/DAppNodePackage-geth-generic#readme"
   },
   "name": "sepolia-geth.dnp.dappnode.eth",
+  "nodes": {
+    "geth": {
+      "network": "sepolia"
+    }
+  },
   "version": "0.1.7"
 }

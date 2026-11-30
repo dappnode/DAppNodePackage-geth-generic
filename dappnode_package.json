@@ -26,6 +26,17 @@
     "execution"
   ],
   "license": "GPL-3.0",
+  "nodes": {
+    "geth": {
+      "role": "execution",
+      "probe": {
+        "kind": "ethereum-execution",
+        "rpcPort": 8545,
+        "enginePort": 8551
+      },
+      "report": "healthcheck"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/dappnode/DAppNodePackage-geth-generic.git"
@@ -44,7 +55,7 @@
     {
       "arg": "STAKER_SCRIPTS_VERSION",
       "repo": "dappnode/staker-package-scripts",
-      "version": "v0.1.2"
+      "version": "v0.1.3"
     }
   ]
 }

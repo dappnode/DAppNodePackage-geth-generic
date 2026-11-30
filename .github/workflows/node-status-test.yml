@@ -1,0 +1,22 @@
+name: Node status test
+
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: dappnode/staker-package-scripts
+          path: staker-package-scripts
+      - name: Test under dash
+        run: sh test/node_status_test.sh
+        env:
+          NODE_STATUS_TOOLS: ${{ github.workspace }}/staker-package-scripts/scripts/node_status_tools.sh
+      - name: Test under busybox ash (Alpine, like the Geth image)
+        run: >
+          docker run --rm -v "$PWD:/work" -w /work alpine:3 sh -c
+          "apk add -q jq && NODE_STATUS_TOOLS=/work/staker-package-scripts/scripts/node_status_tools.sh sh test/node_status_test.sh"
