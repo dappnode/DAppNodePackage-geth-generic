@@ -26,11 +26,14 @@ ENV GETH_HTTP=true \
     STAKER_SCRIPTS_URL=https://github.com/dappnode/staker-package-scripts/releases/download/${STAKER_SCRIPTS_VERSION}
 
 ADD ${STAKER_SCRIPTS_URL}/execution_tools.sh /etc/profile.d/
+ADD ${STAKER_SCRIPTS_URL}/node_status_tools.sh /etc/profile.d/
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY node-status.sh /usr/local/bin/node-status
 
-RUN apk update && apk add curl && apk cache clean && \
-    chmod +rx /usr/local/bin/entrypoint.sh /etc/profile.d/execution_tools.sh
+RUN apk update && apk add curl jq && apk cache clean && \
+    chmod +rx /usr/local/bin/entrypoint.sh /usr/local/bin/node-status \
+    /etc/profile.d/execution_tools.sh /etc/profile.d/node_status_tools.sh
 
 # If NETWORK == lukso mkdir /config
 RUN if [ "${NETWORK}" = "lukso" ]; then \
